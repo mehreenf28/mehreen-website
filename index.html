@@ -730,6 +730,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform: translateX(4px);
 }
 
+.talks-section { border-top: 1px solid var(--border); }
+.talks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.talk-meta {
+  margin-bottom: 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 /* floating shapes inside featured card images */
 .feat-shape {
   position: absolute;
@@ -1305,6 +1314,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* ── Tablet ── */
 @media (max-width: 1024px) and (min-width: 901px) {
+  .nav-links { gap: 1.25rem; }
   .hero-grid { gap: 1.5rem; }
   .hero-name { font-size: clamp(3rem, 6vw, 4.5rem); }
   .stats-inner { gap: 1rem; }
@@ -1364,7 +1374,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .about-quote { padding: 1.75rem; }
   .about-quote p { font-size: 1.15rem; }
 
-  .featured-grid { grid-template-columns: 1fr; }
+  .featured-grid, .talks-grid { grid-template-columns: 1fr; }
   .teaching-grid, .teaching-grid--3 { grid-template-columns: 1fr; }
   .service-grid { grid-template-columns: 1fr; }
   .cta-grid { grid-template-columns: 1fr 1fr; }
@@ -1435,6 +1445,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#work">Work</a>
+    <a href="#talks">Talks</a>
     <a href="#publications">Publications</a>
     <a href="#teaching">Teaching</a>
     <a href="#recognitions">Recognitions</a>
@@ -1451,6 +1462,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#work">Featured Work</a>
+    <a href="#talks">Talks</a>
     <a href="#publications">Publications</a>
     <a href="#teaching">Teaching</a>
     <a href="#recognitions">Recognitions</a>
@@ -1651,6 +1663,33 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TALKS & OUTREACH
+     ═══════════════════════════════════════════ -->
+<section class="section talks-section" id="talks">
+  <div class="section-container">
+    <h2 class="section-title reveal">Talks <em>&amp; Outreach</em></h2>
+
+    <div class="featured-grid talks-grid">
+      <article class="featured-card reveal">
+        <div class="featured-card-body">
+          <div class="talk-meta">University of Mississippi · December 2026</div>
+          <h3>Fulbright Outreach Lecturing Fund Visit</h3>
+          <p>Invited by Dr. Stephanie Miller, I presented my research on empathy to faculty and students at Ole Miss. I also joined a coffee hour to share my experience as an Indian Fulbright scholar in the United States.</p>
+        </div>
+      </article>
+
+      <article class="featured-card reveal reveal-delay-1">
+        <div class="featured-card-body">
+          <div class="talk-meta">University of Virginia · December 2026</div>
+          <h3>Beyond More or Less Empathy: What Does an Empathy Finding Entitle Us to Conclude?</h3>
+          <p>In this Developmental Lunch talk, I explored how we define and measure empathy and what those choices mean when interpreting findings from autism research.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
