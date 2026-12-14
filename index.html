@@ -711,6 +711,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 0.4rem;
   align-items: center;
 }
+.featured-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.2rem;
+}
+.featured-card-links .featured-card-tag {
+  margin-top: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .featured-card-tag::after {
   content: '→';
   transition: transform 0.3s var(--ease-out);
@@ -1624,7 +1635,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         </div>
       </div>
 
-      <a href="https://www.amazon.com/-/he/Mehreen-Fatima/dp/1394446918" target="_blank" rel="noopener" class="featured-card reveal reveal-delay-2">
+      <div class="featured-card reveal reveal-delay-2">
         <div class="featured-card-image">
           <div class="feat-shape feat-shape-1"></div>
           <div class="feat-shape feat-shape-2"></div>
@@ -1634,9 +1645,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div class="featured-card-body">
           <h3>The Empathy Spectrum</h3>
           <p>Understanding Connections in a Diverse World — my forthcoming book with John Wiley &amp; Sons, exploring empathy across neurotypes, cultures, and human contexts.</p>
-          <span class="featured-card-tag">Wiley &amp; Sons — Pre-order Now</span>
+          <div class="featured-card-links">
+            <a href="https://www.amazon.com/-/he/Mehreen-Fatima/dp/1394446918" target="_blank" rel="noopener" class="featured-card-tag">Preorder on Amazon</a>
+            <a href="https://www.barnesandnoble.com/w/the-empathy-spectrum-mehreen-fatima/1151222052" target="_blank" rel="noopener" class="featured-card-tag">Preorder at Barnes &amp; Noble</a>
+          </div>
         </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
