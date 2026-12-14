@@ -605,7 +605,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pub-tag--accent {
   background: rgba(200, 147, 90, 0.12);
-  color: var(--accent);
+  color: var(--bronze);
 }
 .pub-panel { display: none; }
 .pub-panel.active { display: block; }
@@ -1255,7 +1255,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .book-feature, .work-studies, .talks-grid { grid-template-columns: minmax(0, 1fr); }
   .book-feature-art img { width: 100%; max-width: 15.5rem; }
   .research-related ul { grid-template-columns: 1fr; }
-  .stat-item { flex: 0 1 calc((100% - 2rem) / 3); }
+  .stat-item {
+    flex: 0 1 calc((100% - 2rem) / 3);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.15rem;
+  }
 }
 </style>
 </head>
