@@ -1251,14 +1251,29 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    ═══════════════════════════════════════════ */
 .cursor-glow {
   position: fixed;
-  width: 300px; height: 300px;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(74, 53, 102, 0.06) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  transition: opacity 0.5s;
+  background: radial-gradient(circle,
+    rgba(228, 196, 143, 0.28) 0%,
+    rgba(200, 147, 90, 0.10) 36%,
+    rgba(74, 53, 102, 0.05) 54%,
+    transparent 72%);
+  transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0) translate(-50%, -50%);
+  z-index: 105;
+  opacity: 0;
+  transition: opacity 420ms ease-out;
   display: none;
+}
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-glow { display: block; }
+  .cursor-glow.is-moving {
+    opacity: 1;
+    transition-duration: 90ms;
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -1434,7 +1449,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- Cursor Glow -->
-<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
 <!-- ═══════════════════════════════════════════
      NAVIGATION
@@ -2118,20 +2133,27 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     });
   });
 
-  /* ── Cursor glow (desktop only) ── */
+  /* ── Pointer glow ── */
   const glow = document.getElementById('cursorGlow');
-  if (window.matchMedia('(pointer: fine)').matches) {
-    glow.style.display = 'block';
-    let mx = 0, my = 0, gx = 0, gy = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    (function glowTick() {
-      gx += (mx - gx) * 0.08;
-      gy += (my - gy) * 0.08;
-      glow.style.left = gx + 'px';
-      glow.style.top = gy + 'px';
-      requestAnimationFrame(glowTick);
-    })();
+  const glowQuery = window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let glowTimer;
+
+  function hideGlow() {
+    window.clearTimeout(glowTimer);
+    glow.classList.remove('is-moving');
   }
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !glowQuery.matches) return;
+    glow.style.setProperty('--pointer-x', event.clientX + 'px');
+    glow.style.setProperty('--pointer-y', event.clientY + 'px');
+    glow.classList.add('is-moving');
+    window.clearTimeout(glowTimer);
+    glowTimer = window.setTimeout(hideGlow, 150);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hideGlow);
+  window.addEventListener('blur', hideGlow);
+  glowQuery.addEventListener('change', hideGlow);
 
   /* ── Smooth anchor scroll ── */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
