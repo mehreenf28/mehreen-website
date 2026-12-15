@@ -19,157 +19,257 @@
 <style>
 :root {
   --cream: #faf9f6;
-  --ink: #1c1b29;
+  --ink: #25212d;
   --plum: #4a3566;
   --muted: #5d586f;
   --line: #e4dfd7;
+  --tint: #f0ebf3;
   --display: 'Cormorant Garamond', Georgia, serif;
   --body: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: var(--cream); font: 1rem/1.8 var(--body); }
-a { color: var(--plum); text-underline-offset: 0.25em; }
-a:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+body { margin: 0; color: var(--ink); background: var(--cream); font: 1rem/1.85 var(--body); }
+a { color: var(--plum); text-underline-offset: 0.22em; }
+a:focus-visible { outline: 2px solid var(--plum); outline-offset: 5px; }
 .shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); }
-.site-header .shell {
+.site-header-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 0.5rem 1.25rem; padding-block: 0.9rem;
+  gap: 0.35rem 1.25rem; padding-block: 0.9rem;
 }
 .brand { font: 700 1.5rem/1.25 var(--display); text-decoration: none; }
-.back { font-size: 0.83rem; font-weight: 700; }
-.story-header { padding: clamp(2.5rem, 7vw, 5rem) 0 2rem; max-width: 53rem; }
-.story-meta { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
-h1 { margin: 0; font: 600 clamp(2.6rem, 7vw, 5.2rem)/0.96 var(--display); letter-spacing: -0.035em; }
+.back { font-size: 0.82rem; font-weight: 700; }
+.story-header {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.3rem);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #eee7f1 0%, var(--cream) 74%);
+}
+h1 {
+  max-width: 17ch;
+  margin: 0 auto;
+  font: 600 clamp(2.65rem, 7vw, 5.65rem)/0.95 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
 h1 em { color: var(--plum); font-weight: 500; }
-.byline { margin: 1rem 0 0; color: var(--muted); font-size: 0.88rem; }
-.story-quote { margin: 1rem 0 0; color: var(--plum); font: italic 500 clamp(1.55rem, 3vw, 2.35rem)/1.15 var(--display); }
+.story-subtitle {
+  margin: 1rem 0 0;
+  font: 500 clamp(1.25rem, 2.3vw, 1.65rem)/1.25 var(--display);
+  color: var(--plum);
+  text-wrap: balance;
+}
+.date-divider { margin-inline: 0.25em; }
+.byline { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+
 .photo { margin: 0; min-width: 0; }
-.photo a { display: block; overflow: hidden; border-radius: 0.7rem; background: #ede7f6; }
+.photo a { display: block; border-radius: 0.55rem; overflow: hidden; background: var(--tint); }
 .photo img { display: block; width: 100%; height: auto; }
-.photo figcaption { padding-top: 0.55rem; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
-.lead-photo { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.story { max-width: 58rem; margin-inline: auto; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
-.story p { margin: 0 0 1.15rem; }
-.story h2 { margin: 0 0 0.65rem; color: var(--plum); font: 600 clamp(1.85rem, 4vw, 2.65rem)/1.08 var(--display); }
-.story-intro, .story-end { max-width: 41rem; margin-inline: auto; }
-.story-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.52fr);
-  align-items: start;
-  gap: clamp(1.25rem, 4vw, 3.25rem);
-  padding-block: clamp(1.65rem, 4vw, 3rem);
+.photo figcaption { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
+.lead-photo { max-width: 62rem; margin-inline: auto; }
+.lead-photo figcaption { text-align: center; }
+
+.story { max-width: 66rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
+.prose { width: min(100%, 42rem); margin-inline: auto; }
+.prose p { margin: 0 0 1.15rem; }
+.prose p:last-child { margin-bottom: 0; }
+.introduction { padding-block: clamp(1.75rem, 4.5vw, 3.6rem) 1.75rem; }
+.introduction p:first-child { font: 600 clamp(1.5rem, 2.7vw, 1.95rem)/1.32 var(--display); color: var(--plum); }
+.contents {
+  max-width: 42rem;
+  margin: 0 auto clamp(2rem, 5vw, 3.75rem);
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+.contents p { margin: 0 0 0.35rem; font-weight: 700; color: var(--plum); font-size: 0.8rem; }
+.contents ul {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.15rem;
+}
+.contents a { font-size: 0.83rem; }
+
+.chapter {
+  padding-block: clamp(1.85rem, 4vw, 3.2rem);
   border-top: 1px solid var(--line);
+  scroll-margin-top: 1.2rem;
 }
-.story-band--coffee {
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
-  align-items: center;
+.chapter h2 {
+  margin: 0 0 0.85rem;
+  color: var(--plum);
+  font: 600 clamp(2rem, 4.3vw, 3.1rem)/1.04 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.story-band .photo + p { margin-top: 1.15rem; }
-.story-band p:last-child { margin-bottom: 0; }
-.story-portrait { width: min(100%, 17rem); justify-self: center; }
-.story-end { padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.post-link { display: inline-block; font-size: 0.9rem; font-weight: 700; margin-top: 0.25rem; }
-@media (max-width: 650px) {
+.chapter--illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  align-items: start;
+}
+.chapter-photos { display: grid; gap: 1.25rem; padding-top: 0.35rem; }
+.chapter-photos .photo:has(img[width="480"]) { width: min(100%, 13.5rem); justify-self: center; }
+.chapter--closing {
+  padding-inline: clamp(1.15rem, 4vw, 3rem);
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--tint);
+}
+.prose .closing-line {
+  margin-top: 1.65rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #d8cade;
+  color: var(--plum);
+  font: 600 clamp(1.55rem, 3vw, 2.05rem)/1.2 var(--display);
+}
+.story-footer {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; justify-content: space-between;
+  padding-top: 1.25rem; font-size: 0.84rem; font-weight: 700;
+}
+@media (max-width: 780px) {
+  .chapter--illustrated { grid-template-columns: minmax(0, 1fr); }
+  .chapter-photos {
+    width: min(100%, 42rem); margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  }
+  .chapter-photos .photo:only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
   .shell { width: calc(100% - 2rem); }
-  .story-header { padding-bottom: 1.35rem; }
-  .story-band, .story-band--coffee { grid-template-columns: minmax(0, 1fr); }
-  .story-portrait { width: min(72%, 17rem); }
+  .chapter-photos { gap: 0.65rem; }
+  .contents ul { display: grid; }
+  .story-subtitle time { display: inline-block; }
 }
 </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="shell">
+    <div class="shell site-header-inner">
       <a class="brand" href="/">Dr. Mehreen Fatima</a>
       <a class="back" href="/#talks">← Back to Talks &amp; Outreach</a>
     </div>
   </header>
-  <main class="shell">
+
+  <main>
     <article>
       <header class="story-header">
-        <p class="story-meta">Fulbright Outreach Lecturing Fund · December 2026</p>
-        <h1>Fulbright OLF at the <em>University of Mississippi</em></h1>
-        <p class="byline">By Dr. Mehreen Fatima</p>
-        <p class="story-quote">“It turns research into relationships.”</p>
+        <div class="shell">
+          <h1>Fulbright OLF at the <em>University of Mississippi</em></h1>
+          <p class="story-subtitle"><em>An academic journey into the American South <span class="date-divider">|</span> <time datetime="2026-12">December 2026</time></em></p>
+          <p class="byline">By Dr. Mehreen Fatima</p>
+        </div>
       </header>
-      <div class="lead-photo">
-        <figure class="photo">
-        <a href="/images/ole-miss/empathy-lecture.webp" aria-label="View full photo: Presenting my research on empathy to faculty and students at Ole Miss">
-          <img src="/images/ole-miss/empathy-lecture.webp" width="1280" height="720" alt="Mehreen Fatima speaking beside a projected slide during her empathy lecture at Ole Miss." fetchpriority="high" decoding="async">
-        </a>
-        <figcaption>Presenting my research on empathy to faculty and students at Ole Miss</figcaption>
-      </figure>
-      </div>
 
-      <div class="story">
-        <div class="story-intro">
-          <p>I was honored to be invited by <strong>Dr. Stephanie Miller</strong>, Professor of Psychology and Director of the Cognition Underlying Behavior (CUB) Lab, to deliver a lecture at the University of Mississippi, and was also awarded the <strong>Fulbright Outreach Lecturing Fund (OLF) Travel Award</strong> to support this visit.</p>
-          <p>It was my first Fulbright lecture beyond my host institution, the University of Virginia, and an opportunity to share my work with a new academic community. I’m writing this on my flight back to Virginia, and a few moments from this past week keep coming back to me.</p>
+      <div class="shell story">
+        <figure class="photo lead-photo">
+          <a href="/images/ole-miss/empathy-lecture.webp" aria-label="View full photo: Presenting my research on empathy to faculty and students at Ole Miss">
+            <img src="/images/ole-miss/empathy-lecture.webp" width="1280" height="720" alt="Mehreen Fatima speaking beside a projected slide during her empathy lecture at Ole Miss." fetchpriority="high" decoding="async">
+          </a>
+          <figcaption>Presenting my research on empathy to faculty and students at Ole Miss</figcaption>
+        </figure>
+
+        <div class="prose introduction">
+          <p>When I received an invitation from Dr. Stephanie Miller, Professor of Psychology and Director of the Cognition Underlying Behavior (CUB) Lab at the University of Mississippi, to deliver an academic lecture, I was excited about the possibility of taking my research beyond my host institution, the University of Virginia. Receiving the Fulbright Outreach Lecturing Fund (OLF) Travel Award subsequently made this visit possible.</p>
+          <p>The academic visit also gave me an opportunity to explore a part of the United States that I had never experienced before — the American South. From its winding roads and expansive landscapes to its distinct cultural traditions, history, cuisine and hospitality, Mississippi had much to offer beyond what I had initially anticipated.</p>
         </div>
 
-        <section class="story-band" aria-labelledby="lecture-heading">
-          <div>
-            <h2 id="lecture-heading">The empathy lecture</h2>
-            <p>One is the academic lecture itself. Presenting my research on empathy to faculty and students in a new setting, engaging with their questions, and exchanging perspectives reminded me how much our research can gain from conversations beyond our own institutions.</p>
-            <figure class="photo">
-        <a href="/images/ole-miss/psychology-department.webp" aria-label="View full photo: At the University of Mississippi Department of Psychology">
-          <img src="/images/ole-miss/psychology-department.webp" width="1280" height="720" alt="Two people sitting beneath the Department of Psychology sign at the University of Mississippi." loading="lazy" decoding="async">
-        </a>
-        <figcaption>At the University of Mississippi Department of Psychology</figcaption>
-      </figure>
+        <nav class="contents" aria-label="In this story">
+          <p>In this story</p>
+          <ul>
+            <li><a href="#research">Taking my research beyond UVA</a></li>
+            <li><a href="#belonging">Finding a sense of belonging as a Fulbrighter</a></li>
+            <li><a href="#history">Discovering the history of Ole Miss</a></li>
+            <li><a href="#american-south">Experiencing the American South</a></li>
+            <li><a href="#reflection">More than an academic visit</a></li>
+          </ul>
+        </nav>
+
+        <section class="chapter chapter--illustrated" id="research" aria-labelledby="research-title">
+          <div class="prose">
+            <h2 id="research-title">Taking my research beyond UVA</h2>
+            <p>At the heart of the visit was my academic lecture on <em>The Empathy Spectrum</em>. Presenting my work to a new academic community, engaging in intellectual conversations with faculty and students, answering their questions and exchanging perspectives was an incredibly rewarding experience.</p>
+            <p>One of the things I particularly value about presenting my research in different academic settings is how each audience brings its own perspectives to the conversation. Their questions often encourage me to revisit my own ideas, think beyond my immediate research questions and consider possibilities I may not have previously explored.</p>
+            <p>I also had the opportunity to visit Stephanie's Cognition Underlying Behavior Lab and learn more about its research. The visit gave another push, along with many exciting ideas, to a dream I have nurtured for some time — establishing my own developmental psychology lab someday.</p>
           </div>
-          <div class="story-portrait">
+          <div class="chapter-photos">
             <figure class="photo">
-        <a href="/images/ole-miss/lecture-podium.webp" aria-label="View full photo: At the lectern during my empathy talk">
-          <img src="/images/ole-miss/lecture-podium.webp" width="480" height="853" alt="Mehreen Fatima at the lectern, looking toward a projected slide." loading="lazy" decoding="async">
-        </a>
-        <figcaption>At the lectern during my empathy talk</figcaption>
-      </figure>
+              <a href="/images/ole-miss/lecture-podium.webp" aria-label="View full photo: At the lectern during my empathy talk">
+                <img src="/images/ole-miss/lecture-podium.webp" width="480" height="853" alt="Mehreen Fatima at the lectern, looking toward a projected slide." loading="lazy" decoding="async">
+              </a>
+              <figcaption>At the lectern during my empathy talk</figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="/images/ole-miss/psychology-department.webp" aria-label="View full photo: At the University of Mississippi Department of Psychology">
+                <img src="/images/ole-miss/psychology-department.webp" width="1280" height="720" alt="Two people sitting beneath the Department of Psychology sign at the University of Mississippi." loading="lazy" decoding="async">
+              </a>
+              <figcaption>At the University of Mississippi Department of Psychology</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section class="story-band story-band--coffee" aria-labelledby="coffee-heading">
-          <div>
-            <h2 id="coffee-heading">The Fulbright coffee hour</h2>
-            <p>Another is the coffee hour, during which I spoke about my Fulbright journey as an Indian scholar in the USA.</p>
+        <section class="chapter chapter--illustrated" id="belonging" aria-labelledby="belonging-title">
+          <div class="prose">
+            <h2 id="belonging-title">Finding a sense of belonging as a Fulbrighter</h2>
+            <p>Another highlight of my visit was a coffee hour dedicated to Fulbright, during which I shared my journey as an Indian scholar in the United States. We spoke about the opportunities that Fulbright offers, my experiences of navigating a new academic and cultural environment, and the many possibilities that international academic exchange can open up.</p>
+            <p>It was also a pleasure to meet Dr. Vivian Ibrahim, Director of the Office of National Scholarship Advisement (ONSA), who is herself a Fulbrighter.</p>
+            <p>During my visit to the ONSA office, I found myself particularly drawn to the photographs of the university's Fulbrighters adorning its walls. Looking at those photographs filled me with an unexpected sense of pride and belonging. Despite our different nationalities, cultural backgrounds, academic disciplines and individual journeys, there was one identity that connected us all — that of being a Fulbrighter.</p>
+            <p>There is something beautiful about finding a sense of belonging in a university you are visiting for the very first time.</p>
           </div>
-          <figure class="photo">
-        <a href="/images/ole-miss/fulbright-coffee-hour.webp" aria-label="View full photo: Speaking about my Fulbright journey and international academic exchange">
-          <img src="/images/ole-miss/fulbright-coffee-hour.webp" width="1280" height="819" alt="Mehreen Fatima presenting a slide on the Fulbright Program and international academic exchange." loading="lazy" decoding="async">
-        </a>
-        <figcaption>Speaking about my Fulbright journey and international academic exchange</figcaption>
-      </figure>
-        </section>
-
-        <section class="story-band" aria-labelledby="campus-heading">
-          <div>
-            <h2 id="campus-heading">Around Ole Miss</h2>
-            <p>This was followed by a visit to the Office of National Scholarship Advisement (ONSA) at Ole Miss, where seeing photographs of the university’s Fulbrighters adorning the walls filled me with an immense sense of pride and belonging. We come from different parts of the world, yet share one very special identity: that of being a Fulbrighter. And the best part? The director of ONSA, Dr. Vivian Ibrahim, is a Fulbrighter herself! It was such a pleasure meeting her.</p>
+          <div class="chapter-photos">
             <figure class="photo">
-        <a href="/images/ole-miss/fulbright-wall.webp" aria-label="View full photo: The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim">
-          <img src="/images/ole-miss/fulbright-wall.webp" width="1280" height="720" alt="A hallway display of Fulbright scholar portraits at the Office of National Scholarship Advisement." loading="lazy" decoding="async">
-        </a>
-        <figcaption>The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim</figcaption>
-      </figure>
-            <p>I then went on a campus tour with Dr. Stephanie, where learning about the university’s place in the American civil rights movement moved me deeply.</p>
-            <p>I also had a chance to visit her CUB Lab, which gave another push (and many more exciting ideas) to my dream of establishing my own developmental psychology lab someday!</p>
-          </div>
-          <div class="story-portrait">
+              <a href="/images/ole-miss/fulbright-coffee-hour.webp" aria-label="View full photo: Speaking about my Fulbright journey and international academic exchange">
+                <img src="/images/ole-miss/fulbright-coffee-hour.webp" width="1280" height="819" alt="Mehreen Fatima presenting a slide on the Fulbright Program and international academic exchange." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Speaking about my Fulbright journey and international academic exchange</figcaption>
+            </figure>
             <figure class="photo">
-        <a href="/images/ole-miss/farley-hall.webp" aria-label="View full photo: Outside Farley Hall during the campus visit">
-          <img src="/images/ole-miss/farley-hall.webp" width="480" height="853" alt="Two people standing on the steps outside Farley Hall." loading="lazy" decoding="async">
-        </a>
-        <figcaption>Outside Farley Hall during the campus visit</figcaption>
-      </figure>
+              <a href="/images/ole-miss/fulbright-wall.webp" aria-label="View full photo: The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim">
+                <img src="/images/ole-miss/fulbright-wall.webp" width="1280" height="720" alt="A hallway display of Fulbright scholar portraits at the Office of National Scholarship Advisement." loading="lazy" decoding="async">
+              </a>
+              <figcaption>The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim</figcaption>
+            </figure>
           </div>
         </section>
 
-        <div class="story-end">
-          <p>I’m heading back with a wider network, stronger relationships, and renewed enthusiasm for the work ahead. If Fulbright is about connecting people to people, the last few days were exactly that.</p>
-          <p>Thank you, Dr. Stephanie, for the invitation, the wonderful Southern hospitality, and the thoughtfulness with which you planned this visit. And thank you, University of Mississippi, for having me.</p>
-          <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7537743316000370688/">Read the original post on LinkedIn</a>
-        </div>
+        <section class="chapter chapter--illustrated" id="history" aria-labelledby="history-title">
+          <div class="prose">
+            <h2 id="history-title">Discovering the history of Ole Miss</h2>
+            <p>My campus tour with Stephanie introduced me to a different dimension of the University of Mississippi — its significant place in American history and the civil rights movement.</p>
+            <p>Standing before the statue commemorating James Meredith, the first African American student to enroll at the University of Mississippi in 1962, was a particularly moving experience. Learning about his journey, the resistance he encountered and the historical significance of his admission gave me a deeper appreciation of the university's history and the struggle for racial equality in American education.</p>
+            <p>Visiting the university's archives further enriched my understanding of American history. As someone experiencing the United States from the perspective of an international scholar, these encounters allowed me to connect what I had previously learned about the country with the places where its history actually unfolded.</p>
+          </div>
+          <div class="chapter-photos">
+            <figure class="photo">
+              <a href="/images/ole-miss/farley-hall.webp" aria-label="View full photo: Outside Farley Hall during the campus visit">
+                <img src="/images/ole-miss/farley-hall.webp" width="480" height="853" alt="Two people standing on the steps outside Farley Hall." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Outside Farley Hall during the campus visit</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="american-south" aria-labelledby="american-south-title">
+          <div class="prose">
+            <h2 id="american-south-title">Experiencing the American South</h2>
+            <p>Beyond the university, I had the opportunity to explore Oxford, Mississippi, including a visit to Rowan Oak, the former home of Nobel Prize-winning American author William Faulkner. Walking through his property and learning about his life offered a fascinating introduction to Southern American literary history.</p>
+            <p>From exploring Oxford Square and experiencing traditional Southern American cuisine to unexpectedly meaningful conversations with local people, the cultural experiences were just as memorable as the academic ones.</p>
+            <p>Even the seemingly ordinary moments of travelling through Mississippi became special memories — the quiet winding roads, the dense forests and a remarkably beautiful night sky. They were the kinds of experiences that no academic itinerary could have planned for.</p>
+          </div>
+        </section>
+
+        <section class="chapter chapter--closing" id="reflection" aria-labelledby="reflection-title">
+          <div class="prose">
+            <h2 id="reflection-title">More than an academic visit</h2>
+            <p>I returned to Virginia with new academic connections, fresh perspectives, strengthened aspirations and a deeper understanding of another part of the United States.</p>
+            <p>This visit reminded me that Fulbright was never just about pursuing a postdoctoral fellowship. It was also about the countless opportunities that the fellowship was meant to expose me to — opportunities to learn, travel, share knowledge, understand different cultures and build meaningful relationships.</p>
+            <p>My heartfelt thanks to Dr. Stephanie Miller for the invitation, her warmth and the thoughtfulness with which she planned my visit; to Dr. Vivian Ibrahim for the wonderful interactions; and to the University of Mississippi and the Fulbright Program for making this experience possible.</p>
+            <p class="closing-line"><strong>If Fulbright is about connecting people to people, these few days in Mississippi were a beautiful testament to that very purpose.</strong></p>
+          </div>
+        </section>
+
+        <footer class="story-footer">
+          <a href="/#talks">← Back to Talks &amp; Outreach</a>
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7537743316000370688/">Original LinkedIn post</a>
+        </footer>
       </div>
     </article>
   </main>
