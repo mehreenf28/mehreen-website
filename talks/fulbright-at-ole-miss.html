@@ -74,19 +74,6 @@ h1 em { color: var(--plum); font-weight: 500; }
 .prose p:last-child { margin-bottom: 0; }
 .introduction { padding-block: clamp(1.75rem, 4.5vw, 3.6rem) 1.75rem; }
 .introduction p:first-child { font: 600 clamp(1.5rem, 2.7vw, 1.95rem)/1.32 var(--display); color: var(--plum); }
-.contents {
-  max-width: 42rem;
-  margin: 0 auto clamp(2rem, 5vw, 3.75rem);
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--line);
-  border-radius: 0.55rem;
-}
-.contents p { margin: 0 0 0.35rem; font-weight: 700; color: var(--plum); font-size: 0.8rem; }
-.contents ul {
-  margin: 0; padding: 0; list-style: none;
-  display: flex; flex-wrap: wrap; gap: 0.35rem 1.15rem;
-}
-.contents a { font-size: 0.83rem; }
 
 .chapter {
   padding-block: clamp(1.85rem, 4vw, 3.2rem);
@@ -108,6 +95,30 @@ h1 em { color: var(--plum); font-weight: 500; }
 }
 .chapter-photos { display: grid; gap: 1.25rem; padding-top: 0.35rem; }
 .chapter-photos .photo:has(img[width="480"]) { width: min(100%, 13.5rem); justify-self: center; }
+@media (min-width: 781px) {
+  .chapter-photos {
+    /* Let the text set the row height, then fit the photos into that space. */
+    contain: size;
+    align-self: stretch;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  #research .chapter-photos {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .chapter-photos .photo {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+  .chapter-photos .photo a { min-height: 0; background: transparent; }
+  .chapter-photos .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .chapter-photos figcaption { text-align: center; }
+}
 .chapter--closing {
   padding-inline: clamp(1.15rem, 4vw, 3rem);
   border: 0;
@@ -136,7 +147,6 @@ h1 em { color: var(--plum); font-weight: 500; }
 @media (max-width: 480px) {
   .shell { width: calc(100% - 2rem); }
   .chapter-photos { gap: 0.65rem; }
-  .contents ul { display: grid; }
   .story-subtitle time { display: inline-block; }
 }
 </style>
@@ -171,17 +181,6 @@ h1 em { color: var(--plum); font-weight: 500; }
           <p>When I received an invitation from Dr. Stephanie Miller, Professor of Psychology and Director of the Cognition Underlying Behavior (CUB) Lab at the University of Mississippi, to deliver an academic lecture, I was excited about the possibility of taking my research beyond my host institution, the University of Virginia. Receiving the Fulbright Outreach Lecturing Fund (OLF) Travel Award subsequently made this visit possible.</p>
           <p>The academic visit also gave me an opportunity to explore a part of the United States that I had never experienced before — the American South. From its winding roads and expansive landscapes to its distinct cultural traditions, history, cuisine and hospitality, Mississippi had much to offer beyond what I had initially anticipated.</p>
         </div>
-
-        <nav class="contents" aria-label="In this story">
-          <p>In this story</p>
-          <ul>
-            <li><a href="#research">Taking my research beyond UVA</a></li>
-            <li><a href="#belonging">Finding a sense of belonging as a Fulbrighter</a></li>
-            <li><a href="#history">Discovering the history of Ole Miss</a></li>
-            <li><a href="#american-south">Experiencing the American South</a></li>
-            <li><a href="#reflection">More than an academic visit</a></li>
-          </ul>
-        </nav>
 
         <section class="chapter chapter--illustrated" id="research" aria-labelledby="research-title">
           <div class="prose">
