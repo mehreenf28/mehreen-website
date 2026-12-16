@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Literata:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --cream: #faf9f6;
@@ -26,6 +26,7 @@
   --tint: #f0ebf3;
   --display: 'Cormorant Garamond', Georgia, serif;
   --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --story: 'Literata', Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--cream); font: 1rem/1.85 var(--body); }
@@ -106,8 +107,12 @@ h1 em { color: var(--plum); font-weight: 500; }
 }
 
 .story { max-width: 66rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
-.prose { width: min(100%, 42rem); margin-inline: auto; }
-.prose p { margin: 0 0 1.15rem; }
+.prose {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  font: 400 clamp(1.0625rem, 0.99rem + 0.35vw, 1.1875rem)/1.8 var(--story);
+}
+.prose p { margin: 0 0 1.25rem; }
 .prose p:last-child { margin-bottom: 0; }
 .introduction { padding-block: clamp(1.75rem, 4.5vw, 3.6rem) 1.75rem; }
 .introduction p:first-child { font: 600 clamp(1.5rem, 2.7vw, 1.95rem)/1.32 var(--display); color: var(--plum); }
