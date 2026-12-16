@@ -62,74 +62,48 @@ h1 em { color: var(--plum); font-weight: 500; }
 .byline { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
 
 .photo { margin: 0; min-width: 0; }
-.photo a { display: block; border-radius: 0.55rem; overflow: hidden; background: var(--tint); }
 .photo img { display: block; width: 100%; height: auto; }
 .photo figcaption { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
 .photo-carousel {
+  --slide-width: min(58rem, calc(100vw - 3rem));
+  width: 100%;
   max-width: 58rem;
-  margin: 0 auto;
-}
-.carousel-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
+  margin-inline: auto;
+  overflow: hidden;
   border-radius: 0.65rem;
 }
-.carousel-track .photo { scroll-snap-align: start; }
-.carousel-track .photo a {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: #eae4ee;
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: photo-loop 48s linear infinite;
 }
-.carousel-track .photo img {
+.carousel-set { display: flex; }
+.carousel-set .photo {
+  flex: none;
+  width: var(--slide-width);
+}
+.carousel-set .photo img {
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
-.carousel-track .photo figcaption {
+.carousel-set img[width="480"] { object-position: 50% 43%; }
+.carousel-set .photo figcaption {
   padding-inline: 0.5rem;
   text-align: center;
 }
-.carousel-track .photo a:focus-visible { outline-offset: -4px; }
-.carousel-controls:not([hidden]) {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85rem;
-  padding-top: 0.65rem;
+@keyframes photo-loop {
+  to { transform: translateX(-50%); }
 }
-.carousel-controls button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid #d8cade;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--plum);
-  font: inherit;
-  font-size: 1.25rem;
-  cursor: pointer;
-}
-.carousel-controls button:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
-.carousel-controls button:hover:not(:disabled) { background: var(--tint); }
-.carousel-controls button:disabled { opacity: 0.45; cursor: default; }
-.carousel-controls .carousel-playback {
-  width: auto;
-  min-width: 4.3rem;
-  padding-inline: 0.9rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-.carousel-counter { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
-  .carousel-track .photo a { aspect-ratio: 4 / 3; }
+  .photo-carousel { --slide-width: calc(100vw - 2rem); }
+  .carousel-set .photo img { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .carousel-track { animation: none; }
+  .carousel-set--repeat { display: none; }
+  .carousel-set .photo { scroll-snap-align: start; }
 }
 
 .story { max-width: 66rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
@@ -197,50 +171,60 @@ h1 em { color: var(--plum); font-weight: 500; }
       </header>
 
       <div class="shell story">
-        <section class="photo-carousel" aria-label="Photos from the University of Mississippi visit">
-          <div class="carousel-track" id="ole-miss-photos" tabindex="0" role="group" aria-label="Photo slides">
-            <figure class="photo">
-              <a href="/images/ole-miss/empathy-lecture.webp" aria-label="View full photo: Presenting my research on empathy to faculty and students at Ole Miss">
+        <section class="photo-carousel" aria-label="Photos from the University of Mississippi visit" tabindex="0">
+          <div class="carousel-track">
+            <div class="carousel-set">
+              <figure class="photo">
                 <img src="/images/ole-miss/empathy-lecture.webp" width="1280" height="720" alt="Mehreen Fatima speaking beside a projected slide during her empathy lecture at Ole Miss." fetchpriority="high" decoding="async">
-              </a>
-              <figcaption>Presenting my research on empathy to faculty and students at Ole Miss</figcaption>
-            </figure>
-            <figure class="photo">
-              <a href="/images/ole-miss/lecture-podium.webp" aria-label="View full photo: At the lectern during my empathy talk">
+                <figcaption>Presenting my research on empathy to faculty and students at Ole Miss</figcaption>
+              </figure>
+              <figure class="photo">
                 <img src="/images/ole-miss/lecture-podium.webp" width="480" height="853" alt="Mehreen Fatima at the lectern, looking toward a projected slide." loading="lazy" decoding="async">
-              </a>
-              <figcaption>At the lectern during my empathy talk</figcaption>
-            </figure>
-            <figure class="photo">
-              <a href="/images/ole-miss/psychology-department.webp" aria-label="View full photo: At the University of Mississippi Department of Psychology">
+                <figcaption>At the lectern during my empathy talk</figcaption>
+              </figure>
+              <figure class="photo">
                 <img src="/images/ole-miss/psychology-department.webp" width="1280" height="720" alt="Two people sitting beneath the Department of Psychology sign at the University of Mississippi." loading="lazy" decoding="async">
-              </a>
-              <figcaption>At the University of Mississippi Department of Psychology</figcaption>
-            </figure>
-            <figure class="photo">
-              <a href="/images/ole-miss/fulbright-coffee-hour.webp" aria-label="View full photo: Speaking about my Fulbright journey and international academic exchange">
+                <figcaption>At the University of Mississippi Department of Psychology</figcaption>
+              </figure>
+              <figure class="photo">
                 <img src="/images/ole-miss/fulbright-coffee-hour.webp" width="1280" height="819" alt="Mehreen Fatima presenting a slide on the Fulbright Program and international academic exchange." loading="lazy" decoding="async">
-              </a>
-              <figcaption>Speaking about my Fulbright journey and international academic exchange</figcaption>
-            </figure>
-            <figure class="photo">
-              <a href="/images/ole-miss/fulbright-wall.webp" aria-label="View full photo: The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim">
+                <figcaption>Speaking about my Fulbright journey and international academic exchange</figcaption>
+              </figure>
+              <figure class="photo">
                 <img src="/images/ole-miss/fulbright-wall.webp" width="1280" height="720" alt="A hallway display of Fulbright scholar portraits at the Office of National Scholarship Advisement." loading="lazy" decoding="async">
-              </a>
-              <figcaption>The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim</figcaption>
-            </figure>
-            <figure class="photo">
-              <a href="/images/ole-miss/farley-hall.webp" aria-label="View full photo: Outside Farley Hall during the campus visit">
+                <figcaption>The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim</figcaption>
+              </figure>
+              <figure class="photo">
                 <img src="/images/ole-miss/farley-hall.webp" width="480" height="853" alt="Two people standing on the steps outside Farley Hall." loading="lazy" decoding="async">
-              </a>
-              <figcaption>Outside Farley Hall during the campus visit</figcaption>
-            </figure>
-          </div>
-          <div class="carousel-controls" hidden>
-            <button type="button" data-step="-1" aria-controls="ole-miss-photos" aria-label="Previous photo">←</button>
-            <span class="carousel-counter" aria-live="polite" aria-atomic="true">1 of 6</span>
-            <button type="button" data-step="1" aria-controls="ole-miss-photos" aria-label="Next photo">→</button>
-            <button type="button" class="carousel-playback" aria-controls="ole-miss-photos" aria-label="Pause slideshow">Pause</button>
+                <figcaption>Outside Farley Hall during the campus visit</figcaption>
+              </figure>
+            </div>
+            <div class="carousel-set carousel-set--repeat" aria-hidden="true">
+              <figure class="photo">
+                <img src="/images/ole-miss/empathy-lecture.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <figcaption>Presenting my research on empathy to faculty and students at Ole Miss</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="/images/ole-miss/lecture-podium.webp" width="480" height="853" alt="" loading="lazy" decoding="async">
+                <figcaption>At the lectern during my empathy talk</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="/images/ole-miss/psychology-department.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <figcaption>At the University of Mississippi Department of Psychology</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="/images/ole-miss/fulbright-coffee-hour.webp" width="1280" height="819" alt="" loading="lazy" decoding="async">
+                <figcaption>Speaking about my Fulbright journey and international academic exchange</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="/images/ole-miss/fulbright-wall.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <figcaption>The Fulbright wall at ONSA, where I met fellow Fulbrighter Dr. Vivian Ibrahim</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="/images/ole-miss/farley-hall.webp" width="480" height="853" alt="" loading="lazy" decoding="async">
+                <figcaption>Outside Farley Hall during the campus visit</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
@@ -303,92 +287,5 @@ h1 em { color: var(--plum); font-weight: 500; }
       </div>
     </article>
   </main>
-<script>
-(() => {
-  const track = document.querySelector('.carousel-track');
-  const controls = document.querySelector('.carousel-controls');
-  const photos = Array.from(track.querySelectorAll('.photo'));
-  const previous = controls.querySelector('[data-step="-1"]');
-  const next = controls.querySelector('[data-step="1"]');
-  const playback = controls.querySelector('.carousel-playback');
-  const counter = controls.querySelector('.carousel-counter');
-  const last = photos.length - 1;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const slideDuration = 5000;
-  let index = 0;
-  let playing = !motion.matches;
-  let hovering = false;
-  let advanceTimer;
-
-  function syncControls() {
-    index = Math.max(0, Math.min(last, Math.round(track.scrollLeft / track.clientWidth)));
-    const position = (index + 1) + ' of ' + photos.length;
-    if (counter.textContent !== position) counter.textContent = position;
-    previous.disabled = index === 0;
-    next.disabled = index === last;
-  }
-
-  function showPhoto(photoIndex, wrap = false) {
-    track.scrollTo({
-      left: photoIndex * track.clientWidth,
-      behavior: motion.matches || wrap ? 'auto' : 'smooth'
-    });
-  }
-
-  function scheduleAdvance() {
-    window.clearTimeout(advanceTimer);
-    if (!playing || document.hidden) return;
-
-    advanceTimer = window.setTimeout(() => {
-      if (!hovering && !track.contains(document.activeElement)) {
-        const wrap = index === last;
-        showPhoto(wrap ? 0 : index + 1, wrap);
-      }
-      scheduleAdvance();
-    }, slideDuration);
-  }
-
-  function setPlaying(value) {
-    playing = value;
-    playback.textContent = playing ? 'Pause' : 'Play';
-    playback.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-    counter.setAttribute('aria-live', playing ? 'off' : 'polite');
-    scheduleAdvance();
-  }
-
-  function goToPhoto(step) {
-    showPhoto(Math.max(0, Math.min(last, index + step)));
-    scheduleAdvance();
-  }
-
-  previous.addEventListener('click', () => goToPhoto(-1));
-  next.addEventListener('click', () => goToPhoto(1));
-  playback.addEventListener('click', () => setPlaying(!playing));
-  track.addEventListener('scroll', () => {
-    syncControls();
-    scheduleAdvance();
-  }, { passive: true });
-  track.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    goToPhoto(event.key === 'ArrowLeft' ? -1 : 1);
-  });
-  track.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') hovering = true;
-  });
-  track.addEventListener('pointerleave', () => {
-    hovering = false;
-    scheduleAdvance();
-  });
-  document.addEventListener('visibilitychange', scheduleAdvance);
-  motion.addEventListener('change', event => {
-    if (event.matches) setPlaying(false);
-  });
-
-  syncControls();
-  controls.hidden = false;
-  setPlaying(playing);
-})();
-</script>
 </body>
 </html>
