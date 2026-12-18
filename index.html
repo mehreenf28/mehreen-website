@@ -589,13 +589,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
+  align-items: start;
   margin-top: 3rem;
 }
 .research-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 2rem;
   transition: all 0.5s var(--ease-out);
   position: relative;
   overflow: hidden;
@@ -610,28 +610,41 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform-origin: left;
   transition: transform 0.5s var(--ease-out);
 }
-.research-card:hover {
+.research-card[open] {
   transform: translateY(-4px);
   box-shadow: 0 16px 48px rgba(28, 27, 41, 0.08);
   border-color: transparent;
 }
-.research-card:hover::before { transform: scaleX(1); }
+.research-card[open]::before { transform: scaleX(1); }
+.research-card summary {
+  display: block;
+  min-height: 9.4rem;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+}
+.research-card summary::-webkit-details-marker { display: none; }
+.research-card summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -4px;
+  border-radius: 15px;
+}
 .research-icon {
   width: 44px; height: 44px;
   border-radius: 12px;
   background: var(--lavender);
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.8rem;
   font-size: 1.2rem;
 }
 .research-card h3 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  line-height: 1.3;
   color: var(--text);
 }
 .research-card p {
+  padding: 0 2rem 1.5rem;
   font-size: 1rem;
   color: var(--text-muted);
   line-height: 1.7;
@@ -1591,36 +1604,42 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <p class="section-intro reveal">My research sits at the intersection of child, developmental, and cognitive psychology — investigating how children develop the capacity for different socio-cognitive abilities, and what happens when that development follows a different path.</p>
 
     <div class="research-grid">
-      <div class="research-card reveal">
-        <div class="research-icon">🧠</div>
-        <h3>Empathy in Neurodivergent Children</h3>
+      <details class="research-card reveal">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">🧠</span>Empathy in Neurodivergent Children</h3>
+        </summary>
         <p>Understanding how cognitive and affective empathy develop in children with ASD, ADHD, and intellectual disability — and designing interventions to support empathy growth.</p>
-      </div>
-      <div class="research-card reveal reveal-delay-1">
-        <div class="research-icon">💬</div>
-        <h3>Communication in Autism Spectrum Disorder</h3>
+      </details>
+      <details class="research-card reveal reveal-delay-1">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">💬</span>Communication in Autism Spectrum Disorder</h3>
+        </summary>
         <p>Exploring communication support practices in children with autism spectrum disorder by adapting frameworks from neurodiversity-affirming contexts.</p>
-      </div>
-      <div class="research-card reveal reveal-delay-2">
-        <div class="research-icon">⚖️</div>
-        <h3>Theory of Mind &amp; Moral Reasoning</h3>
+      </details>
+      <details class="research-card reveal reveal-delay-2">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">⚖️</span>Theory of Mind &amp; Moral Reasoning</h3>
+        </summary>
         <p>Investigating the developmental links between children's understanding of others' mental states and their capacity for moral evaluation of intentional versus accidental harm.</p>
-      </div>
-      <div class="research-card reveal reveal-delay-3">
-        <div class="research-icon">🎬</div>
-        <h3>Measurement Innovations</h3>
+      </details>
+      <details class="research-card reveal reveal-delay-3">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">🎬</span>Measurement Innovations</h3>
+        </summary>
         <p>Developing animated, video-based tasks to assess empathy in young children — moving beyond parent-report toward more ecologically valid, child-friendly measures.</p>
-      </div>
-      <div class="research-card reveal reveal-delay-4">
-        <div class="research-icon">📊</div>
-        <h3>Systematic Reviews &amp; Meta-Analysis</h3>
+      </details>
+      <details class="research-card reveal reveal-delay-4">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">📊</span>Systematic Reviews &amp; Meta-Analysis</h3>
+        </summary>
         <p>Synthesizing evidence across studies to map the landscape of empathy research in autism and related domains, with published meta-analytic work in Q1 journals.</p>
-      </div>
-      <div class="research-card reveal reveal-delay-5">
-        <div class="research-icon">👨‍👩‍👧</div>
-        <h3>Parenting &amp; Social Context</h3>
+      </details>
+      <details class="research-card reveal reveal-delay-5">
+        <summary>
+          <h3><span class="research-icon" aria-hidden="true">👨‍👩‍👧</span>Parenting &amp; Social Context</h3>
+        </summary>
         <p>Exploring how family dynamics and peer relationships shape adolescent development in the Indian context — including parenting during COVID-19 and across neurodiversity.</p>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -2154,6 +2173,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   document.documentElement.addEventListener('pointerleave', hideGlow);
   window.addEventListener('blur', hideGlow);
   glowQuery.addEventListener('change', hideGlow);
+
+  /* ── Research interest previews ── */
+  document.querySelectorAll('.research-card').forEach(card => {
+    let hoverPreview = false;
+
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || card.open) return;
+      hoverPreview = true;
+      card.open = true;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      if (hoverPreview) card.open = false;
+      hoverPreview = false;
+    });
+
+    card.querySelector('summary').addEventListener('click', () => {
+      hoverPreview = false;
+    });
+  });
 
   /* ── Smooth anchor scroll ── */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
