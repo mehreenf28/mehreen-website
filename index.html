@@ -759,18 +759,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .talks-section { border-top: 1px solid var(--border); }
-.talks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.talk-cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  height: auto;
-  object-fit: cover;
-  object-position: center 58%;
-}
-@media (min-width: 901px) {
-  .talk-philadelphia { grid-column: 2; }
-}
+.talks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .talk-meta {
   margin-bottom: 0.65rem;
   color: var(--text-muted);
@@ -1763,8 +1752,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         </div>
       </article>
 
-      <a href="/talks/fulbright-philadelphia-seminar" class="featured-card talk-philadelphia reveal reveal-delay-2">
-        <img class="talk-cover" src="/images/philadelphia/fulbright-group.webp" width="1280" height="960" alt="Fulbright scholars holding the program sign in Philadelphia" loading="lazy" decoding="async">
+      <a href="/talks/fulbright-philadelphia-seminar" class="featured-card reveal reveal-delay-2">
         <div class="featured-card-body">
           <div class="talk-meta">Philadelphia · November 17–20, 2026</div>
           <h3>2026 Fall Philadelphia Scholar Seminar</h3>
