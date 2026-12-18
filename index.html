@@ -520,9 +520,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 1.3rem;
 }
 .about-aside {
+  display: grid;
+  gap: 3rem;
+  width: min(100%, 21.5rem);
+  justify-self: center;
+  padding-bottom: 1.5rem;
+}
+.about-book {
   position: relative;
-  position: sticky;
-  top: 100px;
+  margin: 0;
 }
 .about-book-frame {
   border-radius: 18px;
@@ -550,6 +556,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--border);
 }
 .about-card-label {
+  display: block;
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -558,6 +565,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 0.3rem;
 }
 .about-card-value {
+  display: block;
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
@@ -1404,7 +1412,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1.5rem; }
 
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .about-aside { position: static; order: -1; max-width: 300px; margin: 0 auto 1.5rem; }
+  .about-aside { width: min(100%, 19rem); }
   .about-card { left: auto; right: 1rem; bottom: -1rem; }
   .about-quote { padding: 1.75rem; }
   .about-quote p { font-size: 1.15rem; }
@@ -1588,15 +1596,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <p>Empathy has never stayed on the page for me. It's the same instinct that sends me looking for the story behind a child's silence, that shapes how I teach and mentor, and that quietly sits underneath every dataset I analyse.</p>
         </div>
       </div>
-      <div class="about-aside reveal reveal-delay-2">
-        <div class="about-book-frame">
-          <img src="images/empathy-spectrum-mockup.webp" alt="The Empathy Spectrum — forthcoming book by Dr. Mehreen Fatima" />
-        </div>
-        <div class="about-card">
-          <div class="about-card-label">Forthcoming · Wiley &amp; Sons</div>
-          <div class="about-card-value">The Empathy Spectrum</div>
-        </div>
-      </div>
+      <aside class="about-aside reveal reveal-delay-2" aria-label="Book projects">
+        <figure class="about-book">
+          <div class="about-book-frame">
+            <img src="images/empathy-spectrum-mockup.webp" width="960" height="1200" alt="The Empathy Spectrum — forthcoming book by Dr. Mehreen Fatima" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="about-card">
+            <span class="about-card-label">Forthcoming · Wiley &amp; Sons</span>
+            <span class="about-card-value">The Empathy Spectrum</span>
+          </figcaption>
+        </figure>
+        <figure class="about-book">
+          <div class="about-book-frame">
+            <img src="images/in-the-field-with-children-teaser.webp" width="960" height="1200" alt="Typography-only teaser for In the Field with Children: Research Ethics and Practice in India and the Global South, under contract with Springer" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="about-card">
+            <span class="about-card-label">Cover to be revealed · Springer</span>
+            <span class="about-card-value">In the Field with Children</span>
+          </figcaption>
+        </figure>
+      </aside>
     </div>
   </div>
 </section>
