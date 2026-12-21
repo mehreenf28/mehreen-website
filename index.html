@@ -1544,13 +1544,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(0.8rem, 1.8vw, 1.4rem);
+  flex: 1;
+  gap: clamp(0.8rem, 1.3vw, 1.1rem);
   width: 100%;
 }
-.course-copy { min-width: 0; }
+.course-copy { min-width: 0; align-self: start; }
 .course-icon {
-  width: clamp(60px, 7vw, 88px);
-  height: clamp(60px, 7vw, 88px);
+  width: clamp(60px, 6vw, 80px);
+  height: clamp(60px, 6vw, 80px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1562,7 +1563,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-icon svg { width: 58%; height: 58%; }
 .course-preview h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+  font-size: clamp(1.8rem, 2.6vw, 2.15rem);
   line-height: 1.1;
   font-weight: 500;
   color: var(--text);
