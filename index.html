@@ -1468,29 +1468,54 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .reveal { opacity: 1; transform: none; }
 }
 /* Independent courses */
-.courses-section {
-  --courses-fade: clamp(4.5rem, 9vw, 8rem);
-  padding-block: calc(var(--courses-fade) + 1.5rem);
-  scroll-margin-top: 70px;
+/* The Courses theme is painted behind the page, across the whole viewport. */
+body {
+  --course-theme-progress: 0;
+  isolation: isolate;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--course-theme-progress);
   background:
-    linear-gradient(180deg,
-      var(--bg) 0,
-      transparent var(--courses-fade),
-      transparent calc(100% - var(--courses-fade)),
-      var(--bg-alt) 100%),
-    radial-gradient(ellipse at 8% 37%, rgba(117, 79, 151, 0.64), transparent 49%),
-    radial-gradient(ellipse at 91% 32%, rgba(120, 76, 114, 0.48), transparent 53%),
-    radial-gradient(ellipse at 66% 76%, rgba(82, 69, 139, 0.58), transparent 58%),
+    radial-gradient(ellipse 62% 75% at 3% 28%, rgba(128, 83, 166, 0.72), transparent 76%),
+    radial-gradient(ellipse 54% 64% at 94% 14%, rgba(148, 89, 137, 0.55), transparent 75%),
+    radial-gradient(ellipse 54% 64% at 72% 100%, rgba(101, 82, 161, 0.65), transparent 79%),
+    radial-gradient(ellipse 46% 58% at 0% 93%, rgba(157, 100, 104, 0.23), transparent 74%),
     #30243F;
 }
+.courses-section { scroll-margin-top: 70px; }
+#research.section-alt { background: transparent; }
+.nav.scrolled {
+  background: color-mix(in srgb,
+    rgba(37, 25, 48, 0.94) calc(var(--course-theme-progress) * 100%),
+    rgba(250, 249, 246, 0.92));
+  box-shadow: 0 1px 0 color-mix(in srgb,
+    rgba(216, 200, 239, 0.2) calc(var(--course-theme-progress) * 100%),
+    var(--border));
+}
+.course-theme-dark :is(#about, #courses, #research) .section-title,
+.course-theme-dark #about .about-text > p {
+  color: #FAF7FE;
+}
+.course-theme-dark :is(#about, #research) .section-title em,
+.course-theme-dark :is(#about, #research) .section-label,
+.course-theme-dark .nav-links a:not(.btn):not(.nav-courses) {
+  color: #F0DEF9;
+}
+.course-theme-dark :is(#courses, #research) .section-intro {
+  color: #E8DDEF;
+}
+.course-theme-dark .nav-toggle span { background: #FAF7FE; }
 .courses-section .section-container { max-width: 1320px; }
 .courses-section .section-title {
-  color: #fff;
   font-size: clamp(3rem, 5.5vw, 4.5rem);
   font-weight: 500;
   margin-bottom: 0.85rem;
 }
-.courses-section .section-intro { color: #E1D9EA; }
 .nav-links a.nav-courses {
   color: var(--primary);
   font-weight: 700;
@@ -2396,8 +2421,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   const nav = document.getElementById('nav');
   const navLinks = nav.querySelectorAll('.nav-links a:not(.btn)');
   const sections = document.querySelectorAll('section[id]');
+  const coursesSection = document.getElementById('courses');
+  let previousCourseProgress = -1;
+
+  function updateCourseTheme() {
+    const bounds = coursesSection.getBoundingClientRect();
+    const readingLine = window.innerHeight * 0.46;
+    const transition = Math.min(window.innerHeight * 0.26, 220);
+    const entering = (readingLine + transition - bounds.top) / (2 * transition);
+    const leaving = (bounds.bottom - readingLine + transition) / (2 * transition);
+    const progress = Math.max(0, Math.min(1, entering, leaving));
+    const eased = Math.round(progress * progress * (3 - 2 * progress) * 1000) / 1000;
+
+    if (eased === previousCourseProgress) return;
+    previousCourseProgress = eased;
+    document.body.style.setProperty('--course-theme-progress', eased);
+    document.body.classList.toggle('course-theme-dark', eased >= 0.6);
+  }
 
   function onScroll() {
+    updateCourseTheme();
     // Nav background
     nav.classList.toggle('scrolled', window.scrollY > 60);
 
@@ -2415,6 +2458,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateCourseTheme);
+  new ResizeObserver(updateCourseTheme).observe(coursesSection);
   onScroll();
 
   /* ── Mobile nav toggle ── */
