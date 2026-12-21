@@ -1474,6 +1474,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: #30243F;
   scroll-margin-top: 70px;
 }
+.courses-section .section-container { max-width: 1320px; }
 .courses-section .section-title {
   color: #fff;
   font-size: clamp(3rem, 5.5vw, 4.5rem);
@@ -1523,8 +1524,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 320px;
-  padding: clamp(1.4rem, 2.7vw, 2.15rem);
+  min-height: 238px;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
   cursor: pointer;
   list-style: none;
   border-left: 4px solid var(--accent);
@@ -1538,7 +1539,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 .course-content {
   display: grid;
@@ -1563,16 +1564,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-icon svg { width: 58%; height: 58%; }
 .course-preview h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.75rem, 2.3vw, 2.05rem);
   line-height: 1.1;
   font-weight: 500;
   color: var(--text);
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.55rem;
 }
-.course-preview p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.8; max-width: 610px; }
+.course-preview p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; max-width: 610px; }
 .course-preview .course-action {
   margin-top: auto;
-  padding-top: 1.4rem;
+  padding-top: 0.85rem;
   color: var(--primary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1590,7 +1591,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-description h4 { font-weight: 600; margin: 1.2rem 0 0.5rem; color: var(--primary); font-size: 1rem; }
 .course-description h4:first-child { margin-top: 0; }
 .course-description p + p { margin-top: 0.8rem; }
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .course-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .course-preview summary { min-height: 0; }
 }
