@@ -1532,7 +1532,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-card:hover { box-shadow: 0 0 22px rgba(184, 165, 212, 0.5); }
 .course-preview { min-width: 0; flex: 1; }
 .course-preview:not([open]) summary { height: 100%; }
-.course-registration { padding: 0 clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem); }
+.course-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  width: 100%;
+}
 .course-register {
   display: inline-flex;
   align-items: center;
@@ -1558,7 +1567,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   flex-direction: column;
   align-items: flex-start;
   min-height: 200px;
-  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem) 0.9rem;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
   cursor: pointer;
   list-style: none;
 }
@@ -1616,8 +1625,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .course-preview p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; max-width: 610px; }
 .course-preview .course-action {
-  margin-top: auto;
-  padding-top: 0.85rem;
   color: var(--primary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1643,6 +1650,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .course-icon { width: 52px; height: 52px; border-radius: 13px; }
   .course-content { gap: 0.75rem; }
   .course-preview h3 { font-size: 1.7rem; }
+  .course-actions { gap: 0.5rem; }
+  .course-register { margin-left: auto; }
 }
 .course-description ul { margin: 0.5rem 0 0 1.25rem; color: var(--text-muted); font-size: 0.96rem; line-height: 1.8; }
 .course-description li + li { margin-top: 0.4rem; }
@@ -1830,7 +1839,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           </div>
                   <span class="course-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="3.4"/><circle cx="22" cy="9" r="3.4"/><path d="M3.5 24v-2.7A6.5 6.5 0 0 1 10 14.8a6.5 6.5 0 0 1 6 4.1M28.5 24v-2.7A6.5 6.5 0 0 0 22 14.8a6.5 6.5 0 0 0-6 4.1"/><path d="M16 28.5l-5.2-5a3.2 3.2 0 0 1 4.5-4.5l.7.7.7-.7a3.2 3.2 0 0 1 4.5 4.5z"/></svg></span>
         </div>
-        <span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span>
+        <div class="course-actions"><span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span><a class="course-register" href="https://docs.google.com/forms/d/e/1FAIpQLSeW1lIP1B11CSuiaWO3t02_2oribmFh4EDZHOYT1bVzbbI8_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register interest <span aria-hidden="true">↗</span></a></div>
       </summary>
       <div class="course-description">
         <h4>About the course</h4>
@@ -1846,7 +1855,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <p>Working professionals, educators, psychology students and anyone interested in understanding human behaviour. No prior psychology training is required.</p>
       </div>
     </details>
-      <div class="course-registration"><a class="course-register" href="https://docs.google.com/forms/d/e/1FAIpQLSeW1lIP1B11CSuiaWO3t02_2oribmFh4EDZHOYT1bVzbbI8_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register interest <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="course-card reveal"><details class="course-preview">
       <summary>
@@ -1858,7 +1866,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           </div>
                   <span class="course-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16c-3.5-5.2-5.3-7-8.4-7a7 7 0 1 0 0 14c3.1 0 5-1.8 8.4-7s5.3-7 8.4-7a7 7 0 1 1 0 14c-3.1 0-5-1.8-8.4-7Z"/></svg></span>
         </div>
-        <span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span>
+        <div class="course-actions"><span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span><a class="course-register" href="https://docs.google.com/forms/d/e/1FAIpQLSeW1lIP1B11CSuiaWO3t02_2oribmFh4EDZHOYT1bVzbbI8_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register interest <span aria-hidden="true">↗</span></a></div>
       </summary>
       <div class="course-description">
         <h4>About the course</h4>
@@ -1874,7 +1882,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <p>Psychologists, educators, therapists, healthcare professionals, parents, caregivers and students.</p>
       </div>
     </details>
-      <div class="course-registration"><a class="course-register" href="https://docs.google.com/forms/d/e/1FAIpQLSeW1lIP1B11CSuiaWO3t02_2oribmFh4EDZHOYT1bVzbbI8_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register interest <span aria-hidden="true">↗</span></a></div>
     </article>
     </div>
   </div>
