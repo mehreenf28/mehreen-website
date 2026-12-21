@@ -1474,10 +1474,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 1.5rem;
   margin-top: 2.5rem;
 }
+.course-grid:has(.course-preview[open]) { align-items: start; }
+.course-preview:not([open]) summary { height: 100%; }
 .course-preview {
   min-width: 0;
   background: var(--card);
