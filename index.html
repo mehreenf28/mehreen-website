@@ -1469,8 +1469,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 /* Independent courses */
 .courses-section {
-  background: #30243F;
+  --courses-fade: clamp(4.5rem, 9vw, 8rem);
+  padding-block: calc(var(--courses-fade) + 1.5rem);
   scroll-margin-top: 70px;
+  background:
+    linear-gradient(180deg,
+      var(--bg) 0,
+      transparent var(--courses-fade),
+      transparent calc(100% - var(--courses-fade)),
+      var(--bg-alt) 100%),
+    radial-gradient(ellipse at 8% 37%, rgba(117, 79, 151, 0.64), transparent 49%),
+    radial-gradient(ellipse at 91% 32%, rgba(120, 76, 114, 0.48), transparent 53%),
+    radial-gradient(ellipse at 66% 76%, rgba(82, 69, 139, 0.58), transparent 58%),
+    #30243F;
 }
 .courses-section .section-container { max-width: 1320px; }
 .courses-section .section-title {
