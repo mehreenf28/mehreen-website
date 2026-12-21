@@ -1469,6 +1469,78 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   }
   .reveal { opacity: 1; transform: none; }
 }
+/* Independent courses */
+.courses-section { border-top: 1px solid var(--border); scroll-margin-top: 70px; }
+.course-preview {
+  max-width: 820px;
+  margin-top: 2.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+.course-preview:hover { box-shadow: 0 12px 36px rgba(74, 53, 102, 0.08); }
+.course-preview summary {
+  display: block;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  cursor: pointer;
+  list-style: none;
+  border-left: 4px solid var(--primary);
+}
+.course-preview summary::-webkit-details-marker { display: none; }
+.course-preview summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
+.course-preview .course-meta {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1rem;
+}
+.course-preview h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.1;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+.course-preview p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.8; max-width: 610px; }
+.course-preview .course-action {
+  margin-top: 1.4rem;
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.course-action::after { content: '→'; transition: transform 0.3s var(--ease-out); }
+.course-preview summary:hover .course-action::after { transform: translateX(4px); }
+.course-preview[open] .course-action::after { transform: rotate(90deg); }
+.course-preview .course-close { display: none; }
+.course-preview[open] .course-open { display: none; }
+.course-preview[open] .course-close { display: inline; }
+.course-description { border-top: 1px solid var(--border); padding: 1.75rem clamp(1.5rem, 4vw, 2.75rem) 2.25rem; }
+.course-description h4 { font-weight: 600; margin: 1.2rem 0 0.5rem; color: var(--primary); font-size: 1rem; }
+.course-description h4:first-child { margin-top: 0; }
+.course-description ul { margin: 0.5rem 0 0 1.25rem; color: var(--text-muted); font-size: 0.96rem; line-height: 1.8; }
+.course-description li + li { margin-top: 0.4rem; }
+/* Accommodate the extra navigation link without crowding the desktop header. */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.78rem; }
+}
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-overlay { overflow-y: auto; align-items: safe center; padding: 6rem 1rem 2rem; }
+  .nav-overlay-links { gap: clamp(0.45rem, 1.8vh, 1.25rem); }
+  .nav-overlay-links a { font-size: clamp(1.3rem, 3.5vh, 2rem); }
+}
+
 </style>
 </head>
 <body>
@@ -1491,6 +1563,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <a href="#talks">Talks</a>
     <a href="#publications">Publications</a>
     <a href="#teaching">Teaching</a>
+    <a href="#courses">Courses</a>
     <a href="#recognitions">Recognitions</a>
     <a href="#collaborate" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.75rem;">Work With Me</a>
   </div>
@@ -1508,6 +1581,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <a href="#talks">Talks</a>
     <a href="#publications">Publications</a>
     <a href="#teaching">Teaching</a>
+    <a href="#courses">Courses</a>
     <a href="#recognitions">Recognitions</a>
     <a href="#collaborate">Work With Me</a>
     <a href="#contact">Contact</a>
@@ -1935,6 +2009,37 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COURSES
+     ═══════════════════════════════════════════ -->
+<section class="section courses-section" id="courses" aria-labelledby="courses-heading">
+  <div class="section-container">
+    <h2 class="section-title reveal" id="courses-heading">Courses</h2>
+    <p class="section-intro reveal">Exploring psychological science through accessible, research-informed learning experiences.</p>
+    <details class="course-preview reveal">
+      <summary>
+        <div class="course-meta"><span>Self-paced online course</span><span>Coming soon</span></div>
+        <h3>The Psychology of Human Connection</h3>
+        <p>The science of empathy, perspective-taking and effective communication.</p>
+        <span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span>
+      </summary>
+      <div class="course-description">
+        <h4>About the course</h4>
+        <p>Explore how people think, feel and communicate differently, why misunderstandings arise, and how psychological research can inform more thoughtful interactions in everyday and professional life.</p>
+        <h4>What you'll explore</h4>
+        <ul>
+          <li>The scientific foundations and different dimensions of empathy.</li>
+          <li>Perspective-taking, assumptions and biases in understanding others.</li>
+          <li>Empathy in communication, relationships and professional settings.</li>
+          <li>Different ways of experiencing and expressing empathy, including through the lens of neurodiversity.</li>
+        </ul>
+        <h4>Who it's for</h4>
+        <p>Working professionals, educators, psychology students and anyone interested in understanding human behaviour. No prior psychology training is required.</p>
+      </div>
+    </details>
   </div>
 </section>
 
