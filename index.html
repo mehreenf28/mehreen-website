@@ -1471,9 +1471,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 /* Independent courses */
 .courses-section { border-top: 1px solid var(--border); scroll-margin-top: 70px; }
-.course-preview {
-  max-width: 820px;
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
   margin-top: 2.5rem;
+}
+.course-preview {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1482,7 +1488,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .course-preview:hover { box-shadow: 0 12px 36px rgba(74, 53, 102, 0.08); }
 .course-preview summary {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 420px;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   cursor: pointer;
   list-style: none;
@@ -1499,9 +1508,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 0.4rem 1rem;
   margin-bottom: 1rem;
 }
+.course-icon {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 18px;
+  color: var(--primary);
+  background: var(--lavender);
+  margin-bottom: 1.15rem;
+}
+.course-icon svg { width: 37px; height: 37px; }
 .course-preview h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
   line-height: 1.1;
   font-weight: 500;
   color: var(--text);
@@ -1509,7 +1531,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .course-preview p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.8; max-width: 610px; }
 .course-preview .course-action {
-  margin-top: 1.4rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
   color: var(--primary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1526,6 +1549,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .course-description { border-top: 1px solid var(--border); padding: 1.75rem clamp(1.5rem, 4vw, 2.75rem) 2.25rem; }
 .course-description h4 { font-weight: 600; margin: 1.2rem 0 0.5rem; color: var(--primary); font-size: 1rem; }
 .course-description h4:first-child { margin-top: 0; }
+.course-description p + p { margin-top: 0.8rem; }
+@media (max-width: 900px) {
+  .course-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .course-preview summary { min-height: 0; }
+}
 .course-description ul { margin: 0.5rem 0 0 1.25rem; color: var(--text-muted); font-size: 0.96rem; line-height: 1.8; }
 .course-description li + li { margin-top: 0.4rem; }
 /* Accommodate the extra navigation link without crowding the desktop header. */
@@ -2019,9 +2047,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="section-container">
     <h2 class="section-title reveal" id="courses-heading">Courses</h2>
     <p class="section-intro reveal">Exploring psychological science through accessible, research-informed learning experiences.</p>
+    <div class="course-grid">
     <details class="course-preview reveal">
       <summary>
         <div class="course-meta"><span>Self-paced online course</span><span>Coming soon</span></div>
+        <span class="course-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="3.4"/><circle cx="22" cy="9" r="3.4"/><path d="M3.5 24v-2.7A6.5 6.5 0 0 1 10 14.8a6.5 6.5 0 0 1 6 4.1M28.5 24v-2.7A6.5 6.5 0 0 0 22 14.8a6.5 6.5 0 0 0-6 4.1"/><path d="M16 28.5l-5.2-5a3.2 3.2 0 0 1 4.5-4.5l.7.7.7-.7a3.2 3.2 0 0 1 4.5 4.5z"/></svg></span>
         <h3>The Psychology of Human Connection</h3>
         <p>The science of empathy, perspective-taking and effective communication.</p>
         <span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span>
@@ -2040,6 +2070,31 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <p>Working professionals, educators, psychology students and anyone interested in understanding human behaviour. No prior psychology training is required.</p>
       </div>
     </details>
+    <details class="course-preview reveal">
+      <summary>
+        <div class="course-meta"><span>Self-paced online course</span><span>Coming soon</span></div>
+        <span class="course-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16c-3.5-5.2-5.3-7-8.4-7a7 7 0 1 0 0 14c3.1 0 5-1.8 8.4-7s5.3-7 8.4-7a7 7 0 1 1 0 14c-3.1 0-5-1.8-8.4-7Z"/></svg></span>
+        <h3>What Does It Really Mean to Be Neurodiversity-Affirming?</h3>
+        <p>Beyond labels and misconceptions: understanding the science, principles and practice of neurodiversity affirmation.</p>
+        <span class="course-action"><span class="course-open">Explore course</span><span class="course-close">Close overview</span></span>
+      </summary>
+      <div class="course-description">
+        <h4>About the course</h4>
+        <p>What does it mean to embrace neurodiversity? Does affirming neurodivergence mean denying disability or the need for support? What distinguishes genuinely neurodiversity-affirming practices from those that simply adopt the terminology?</p>
+        <p>Drawing on contemporary psychological research, lived experiences and critical perspectives, this course explores what neurodiversity affirmation means and what it does not—and how its principles can inform everyday and professional practice.</p>
+        <h4>What you'll explore</h4>
+        <ul>
+          <li>Understanding neurodiversity and its theoretical foundations.</li>
+          <li>Challenging common myths and misconceptions.</li>
+          <li>Reconciling neurodiversity affirmation with disability and support needs.</li>
+          <li>Rethinking behaviour, communication, competence and autonomy.</li>
+          <li>Recognizing neurodiversity-affirming practices in real-world settings.</li>
+        </ul>
+        <h4>Who it's for</h4>
+        <p>Psychologists, educators, therapists, healthcare professionals, parents, caregivers and students.</p>
+      </div>
+    </details>
+    </div>
   </div>
 </section>
 
