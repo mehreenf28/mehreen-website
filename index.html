@@ -24,7 +24,7 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Canonical URL — UPDATE with your actual domain -->
 <link rel="canonical" href="https://mehreenfatima.in">
@@ -45,7 +45,7 @@
   --bg-deep:     #1C1929;
   --text:        #1C1B29;
   --text-muted:  #6B6880;
-  --text-light:  #9994AB;
+  --text-light:  #69647A;
   --primary:     #4A3566;
   --primary-mid: #6B5690;
   --primary-light:#B8A5D4;
@@ -56,7 +56,7 @@
   --lavender-deep:#D5C8EA;
   --border:      #E4DFD7;
   --card:        #FFFFFF;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -312,7 +312,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .hero-name {
   font-family: var(--font-display);
   font-size: clamp(3.4rem, 6.5vw, 6rem);
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
   color: var(--text);
@@ -484,7 +484,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 400;
+  text-wrap: balance;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--text);
   margin-bottom: 1.5rem;
@@ -808,18 +809,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pub-list { list-style: none; }
 .pub-item {
-  padding: 1.75rem 0;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding: 1.4rem 0;
   border-bottom: 1px solid var(--border);
-  transition: all 0.3s;
 }
 .pub-item:last-child { border-bottom: none; }
-.pub-item:hover { padding-left: 0.5rem; }
+.pub-item > :not(.pub-year) { grid-column: 2; }
 .pub-year {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.4rem;
+  grid-row: 1 / span 4;
+  padding-top: 0.2rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .pub-title {
   font-family: var(--font-display);
@@ -954,51 +958,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    RECOGNITIONS
    ═══════════════════════════════════════════ */
 .awards-list {
-  margin-top: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  margin-top: 2rem;
+  list-style: none;
 }
 .award-item {
   display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 2rem;
-  padding: 1.75rem 2rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  align-items: center;
-  transition: all 0.5s var(--ease-out);
-  position: relative;
-  overflow: hidden;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--border);
 }
-.award-item::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--primary), var(--accent));
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.5s var(--ease-out);
-}
-.award-item:hover {
-  transform: translateX(6px);
-  box-shadow: 0 12px 35px rgba(74, 53, 102, 0.1);
-  border-color: var(--primary-light);
-}
-.award-item:hover::before { transform: scaleY(1); }
 .award-year {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 600;
-  color: #fff;
-  line-height: 1;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
-  border-radius: 12px;
-  padding: 0.85rem 0.5rem;
-  text-align: center;
-  letter-spacing: -0.02em;
+  padding-top: 0.2rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .award-content h3 {
   font-family: var(--font-display);
@@ -1012,19 +987,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 0.98rem;
   color: var(--text-muted);
   line-height: 1.6;
-}
-.award-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--coral));
-  padding: 0.25rem 0.7rem;
-  border-radius: 6px;
-  margin-left: 0.5rem;
-  vertical-align: middle;
 }
 
 /* ═══════════════════════════════════════════
@@ -1419,8 +1381,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .teaching-grid, .teaching-grid--3 { grid-template-columns: 1fr; }
   .service-grid { grid-template-columns: 1fr; }
   .cta-grid { grid-template-columns: 1fr 1fr; }
-  .award-item { grid-template-columns: 64px 1fr; gap: 1.25rem; padding: 1.5rem; }
-  .award-year { font-size: 1.5rem; padding: 0.7rem 0.4rem; }
   .contact-section { padding: 4.5rem 1.5rem; }
   .contact-links { gap: 0.75rem; }
 }
@@ -1443,10 +1403,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .section-title { font-size: clamp(1.7rem, 7vw, 2.2rem); }
   .section-title br { display: none; }
   .pub-tabs { flex-wrap: wrap; }
-  .pub-title { font-size: 1.2rem; }
+  .pub-title { font-size: 1.15rem; }
+  .pub-item, .award-item { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 0.65rem; }
   .about-card { right: 0.5rem; padding: 1rem 1.25rem; }
-  .award-item { grid-template-columns: 56px 1fr; gap: 1rem; padding: 1.25rem; }
-  .award-year { font-size: 1.3rem; }
   .award-content h3 { font-size: 1.15rem; }
 }
 
@@ -1507,7 +1466,7 @@ body::before {
   color: #F0DEF9;
 }
 .course-theme-dark :is(#courses, #research) .section-intro {
-  color: #E8DDEF;
+  color: #F6EDF9;
 }
 .course-theme-dark .nav-toggle span { background: #FAF7FE; }
 .courses-section .section-container { max-width: 1320px; }
@@ -1653,7 +1612,8 @@ body::before {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.3vw, 2.05rem);
   line-height: 1.1;
-  font-weight: 500;
+  text-wrap: balance;
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 0.55rem;
 }
@@ -1681,9 +1641,9 @@ body::before {
   .course-preview summary { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .course-icon { width: 52px; height: 52px; border-radius: 13px; }
+  .course-icon { width: 36px; height: 36px; border-radius: 10px; }
   .course-content { gap: 0.75rem; }
-  .course-preview h3 { font-size: 1.7rem; }
+  .course-preview h3 { font-size: clamp(1.3rem, 5.4vw, 1.65rem); overflow-wrap: anywhere; }
   .course-actions { gap: 0.5rem; }
   .course-register { margin-left: auto; }
 }
@@ -1928,8 +1888,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section section-alt" id="research">
   <div class="section-container">
-    <div class="section-label reveal">Research Interests</div>
-    <h2 class="section-title reveal">Mapping the landscape of <br><em>social cognition</em> in children</h2>
+    <h2 class="section-title reveal">Research interests</h2>
     <p class="section-intro reveal">My research sits at the intersection of child, developmental, and cognitive psychology — investigating how children develop the capacity for different socio-cognitive abilities, and what happens when that development follows a different path.</p>
 
     <div class="research-grid">
@@ -1978,8 +1937,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section" id="work">
   <div class="section-container">
-    <div class="section-label reveal">Featured Work</div>
-    <h2 class="section-title reveal">Selected highlights from <br><em>research &amp; writing</em></h2>
+    <h2 class="section-title reveal">Selected work</h2>
 
     <div class="featured-grid">
       <a href="https://link.springer.com/article/10.1007/s40489-023-00364-8" target="_blank" rel="noopener" class="featured-card reveal">
@@ -2035,7 +1993,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section talks-section" id="talks">
   <div class="section-container">
-    <h2 class="section-title reveal">Talks <em>&amp; Outreach</em></h2>
+    <h2 class="section-title reveal">Talks &amp; Outreach</h2>
 
     <div class="featured-grid talks-grid">
       <a href="/talks/fulbright-at-ole-miss" class="featured-card reveal">
@@ -2072,8 +2030,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section section-alt" id="publications">
   <div class="section-container">
-    <div class="section-label reveal">Publications</div>
-    <h2 class="section-title reveal">Peer-reviewed <em>research</em></h2>
+    <h2 class="section-title reveal">Publications</h2>
 
     <div class="pub-tabs reveal" role="tablist">
       <button class="pub-tab active" data-tab="journals" role="tab">Journal Articles</button>
@@ -2203,8 +2160,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section" id="teaching">
   <div class="section-container">
-    <div class="section-label reveal">Teaching</div>
-    <h2 class="section-title reveal">Courses across <em>three levels</em> <br>of psychology education</h2>
+    <h2 class="section-title reveal">University teaching</h2>
     <p class="section-intro reveal">I teach across undergraduate, postgraduate, and doctoral levels — translating complex psychological concepts into engaging, research-informed classroom discussions.</p>
 
     <div class="teaching-grid teaching-grid--3">
@@ -2246,53 +2202,52 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="section section-alt" id="recognitions">
   <div class="section-container">
-    <div class="section-label reveal">Recognitions</div>
-    <h2 class="section-title reveal">Awards, fellowships &amp; <br><em>professional milestones</em></h2>
+    <h2 class="section-title reveal">Recognitions</h2>
 
-    <div class="awards-list">
-      <div class="award-item reveal">
+    <ul class="awards-list">
+      <li class="award-item reveal">
         <div class="award-year">2026</div>
         <div class="award-content">
           <h3>Fulbright-Nehru Postdoctoral Research Fellowship</h3>
           <p>Government of India–U.S. academic exchange program for postdoctoral research at the University of Virginia, 2026–27 cycle.</p>
         </div>
-      </div>
-      <div class="award-item reveal">
+      </li>
+      <li class="award-item reveal">
         <div class="award-year">2025</div>
         <div class="award-content">
           <h3>NAOP Emerging Psychologist Program</h3>
           <p>Selected as one of five psychologists from across India by the National Academy of Psychology at the 34th Annual Convention.</p>
         </div>
-      </div>
-      <div class="award-item reveal">
+      </li>
+      <li class="award-item reveal">
         <div class="award-year">2024</div>
         <div class="award-content">
           <h3>IUPsyS Emerging Psychologists' Programme</h3>
           <p>Selected as one of 40 early-career psychologists globally by the International Union of Psychological Sciences — 33rd International Congress of Psychology, Prague.</p>
         </div>
-      </div>
-      <div class="award-item reveal">
+      </li>
+      <li class="award-item reveal">
         <div class="award-year">2024</div>
         <div class="award-content">
           <h3>LedBy Accelerator Fellowship</h3>
           <p>Selected for professional development and leadership training by LedBy Foundation, India.</p>
         </div>
-      </div>
-      <div class="award-item reveal">
+      </li>
+      <li class="award-item reveal">
         <div class="award-year">2023</div>
         <div class="award-content">
           <h3>Distinguished Speaker Invitation — Paris</h3>
           <p>Invited to present at the 4th International Congress on Future Neurology and Advances in Research and Treatment of Brain Disorders, Paris.</p>
         </div>
-      </div>
-      <div class="award-item reveal">
+      </li>
+      <li class="award-item reveal">
         <div class="award-year">2019</div>
         <div class="award-content">
           <h3>NTA NET-JRF — Psychology</h3>
           <p>Qualified the Junior Research Fellowship with 99.82 percentile — ranked in the top 0.2% nationally.</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -2301,8 +2256,7 @@ body::before {
      ═══════════════════════════════════════════ -->
 <section class="cta-section" id="collaborate">
   <div class="cta-container">
-    <div class="section-label reveal">Work With Me</div>
-    <h2 class="section-title reveal">Work with me <em>one-on-one</em></h2>
+    <h2 class="section-title reveal">Work with me</h2>
     <p class="section-intro reveal" style="margin: 0 auto 0;">Whether you need research guidance, a keynote speaker, or expert input on child development — pick a session and book a time that works for you.</p>
 
     <div class="cta-grid">
@@ -2362,8 +2316,7 @@ body::before {
   <div class="contact-orb contact-orb-1"></div>
   <div class="contact-orb contact-orb-2"></div>
   <div class="section-container" style="position:relative; z-index:2;">
-    <div class="section-label reveal">Connect</div>
-    <h2 class="section-title reveal">Let's talk about <em>research,</em> <br>collaboration, or ideas</h2>
+    <h2 class="section-title reveal">Get in touch</h2>
     <p class="section-intro reveal" style="margin-left:auto; margin-right:auto;">Whether you're a fellow researcher, a student exploring developmental psychology, or a journalist covering neurodiversity — I would love to hear from you.</p>
 
     <div class="contact-links reveal">
